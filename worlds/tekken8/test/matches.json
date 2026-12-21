@@ -1,0 +1,33 @@
+[
+  {
+  "battle_at": 1796091028,
+  "battle_type": 2,
+  "game_version": 30302,
+  "p1_area_id": 3,
+  "p1_chara_id": 15,
+  "p1_lang": "en",
+  "p1_name": "Hanki",
+  "p1_polaris_id": "5N8EMMyEg2jQ",
+  "p1_power": 143457,
+  "p1_rank": 18,
+  "p1_rating_before": 1183,
+  "p1_rating_change": -4,
+  "p1_region_id": 3,
+  "p1_rounds": 1,
+  "p1_user_id": 269739230320041953,
+  "p2_area_id": 3,
+  "p2_chara_id": 2,
+  "p2_lang": "en",
+  "p2_name": "Fat Twink",
+  "p2_polaris_id": "3h55ghYt9MG2",
+  "p2_power": 189223,
+  "p2_rank": 20,
+  "p2_rating_before": 1503,
+  "p2_rating_change": 9,
+  "p2_region_id": 3,
+  "p2_rounds": 3,
+  "p2_user_id": 759464190910224858,
+  "stage_id": 500,
+  "winner": 2
+  }
+]
