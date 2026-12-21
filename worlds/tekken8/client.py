@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 from argparse import Namespace  # noqa
 from enum import Enum
-from pathlib import Path
+from pathlib import Path  # noqa
 from typing import Any
 
 import requests
@@ -170,12 +169,12 @@ class T8Context(CommonContext):
             if self.win_tracker in args.get("keys", {}) or args.get("key") == self.win_tracker:
                 if self.stored_data.get(self.win_tracker) is None:
                     self.stored_data[self.win_tracker] = {}
-                print(f"Wins: {self.stored_data[self.win_tracker]}")
+                #print(f"Wins: {self.stored_data[self.win_tracker]}")
 
             if self.t8id in args.get("keys", {}) or args.get("key") == self.t8id:
                 if self.stored_data.get(self.t8id) is None:
                     self.stored_data[self.t8id] = ""
-                print(f"ID: {self.stored_data[self.t8id]}")
+                #print(f"ID: {self.stored_data[self.t8id]}")
 
         elif cmd == "ReceivedItems":
             if args["index"] == 0:
@@ -183,9 +182,9 @@ class T8Context(CommonContext):
 
             for item in args["items"]:
                 self.obtained_characters.append(NetworkItem(*item).item)
-            print(self.obtained_characters)
-            print(self.slot_info)
-            print(self.starting_character)
+            # print(self.obtained_characters)
+            # print(self.slot_info)
+            # print(self.starting_character)
 
     async def win_count_update(self, char: str):
         wins = self.stored_data.get(self.win_tracker)
@@ -224,12 +223,12 @@ class T8Context(CommonContext):
         loc = item_id * 2
         char_name = list(ilist.keys())[list(ilist.values()).index(item_id)]
         wins = self.stored_data.get(self.win_tracker)
-        wpc = wins.get(char_name, 0)
+        wpc = wins.get(char_name, 0)  # pyright: ignore[reportOptionalMemberAccess]
         if item_id in self.obtained_characters:
             if loc-1 not in sent_locs:
                 async_start(self.check_locations([loc-1]))
                 sent_locs.add(loc-1)
-                print(wpc)
+                #print(wpc)
             wpc += 1
             async_start(self.win_count_update(char_name))
             if wpc >= 5:
@@ -237,10 +236,10 @@ class T8Context(CommonContext):
                 sent_locs.add(loc)
 
     def cmd_check_for_win(self):
-        #response = requests.get("https://wank.wavu.wiki/api/replays")
-        #response.raise_for_status()
-        p = Path("worlds/tekken8/test/matches.json")
-        replays = TypeAdapter(list[Replay]).validate_json(p.open().read())
+        response = requests.get("https://wank.wavu.wiki/api/replays")
+        response.raise_for_status()
+        #p = Path("worlds/tekken8/test/matches.json")
+        replays = TypeAdapter(list[Replay]).validate_json(response.text)
         t8id = self.stored_data.get(self.t8id) or ""
 
         if t8id == "":
