@@ -11,7 +11,7 @@ import requests
 from pydantic import BaseModel, Field, TypeAdapter
 
 from CommonClient import ClientCommandProcessor, CommonContext, NetworkItem, get_base_parser, gui_enabled, server_loop
-from Utils import async_start, init_logging
+from Utils import async_start, init_logging  # noqa
 
 from . import items, locations, options, rules, wins_per  # noqa
 
