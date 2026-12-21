@@ -6,7 +6,6 @@ from .world import Tekken8World as Tekken8World
 
 def launch_client(*args):
     from .client import launch
-    launch_component(launch, name="client", args=args)
+    launch_component(launch, name="Tekken 8 Client", args=args)
 
-components.append(Component("Tekken 8 Client", "client", func=launch_client,
-                                component_type=Type.CLIENT,))
+components.append(Component("Tekken 8 Client", func=launch_client, component_type=Type.CLIENT,))
