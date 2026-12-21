@@ -298,7 +298,7 @@ def launch(*launch_args: str):
 
         await ctx.exit_event.wait()
 
-    init_logging("T8Client")
+    #init_logging("T8Client")
 
     import colorama  # pyright: ignore[reportMissingModuleSource]
     colorama.just_fix_windows_console()
