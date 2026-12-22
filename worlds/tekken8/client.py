@@ -4,7 +4,6 @@ import asyncio
 import logging
 from argparse import Namespace  # noqa
 from dataclasses import dataclass
-from enum import Enum
 from json import loads
 from pathlib import Path  # noqa
 from typing import Any
@@ -96,16 +95,8 @@ class Replay:
     stage_id: int
     winner: int
 
-class ConnectionStatus(Enum):
-    NOT_CONNECTED = 0
-    CONNECTED = 1
-
 class T8CommandProcessor(ClientCommandProcessor):
     ctx: T8Context
-
-    '''def _cmd_characters(self):
-        """List characters currently available to you."""
-        self.ctx.cmd_characters()'''
 
     def _cmd_set_player_id(self, t8id: str = ""):
         """Set your Polaris/Tekken 8 ID. Usage: /set_player_id 1a24bcDe5FG6"""
@@ -126,8 +117,6 @@ class T8Context(CommonContext):
     game = "Tekken 8"
     items_handling = 0b111
     client_loop = asyncio.Task[None]
-
-    connection_status: ConnectionStatus = ConnectionStatus.NOT_CONNECTED
 
     def __init__(
         self, server_address: str | None = None, password: str | None = None) -> None:
@@ -151,17 +140,17 @@ class T8Context(CommonContext):
                 # ultra-safe fallback
                 print(text)  # noqa: T201
 
-#     def run_gui(self):
-#         from kvui import GameManager
-#
-#         class T8Manager(GameManager):
-#             logging_pairs = [  # noqa: RUF012
-#                 ("Client", "Archipelago")
-#             ]
-#             base_title = "Archipelago Tekken 8 Client"
-#
-#         self.ui = T8Manager(self)
-#         self.ui_task = asyncio.create_task(self.ui.async_run(), name="UI")  # pyright: ignore[reportOptionalMemberAccess]
+    def run_gui(self):
+        from kvui import GameManager
+
+        class T8Manager(GameManager):
+            logging_pairs = [  # noqa: RUF012
+                ("Client", "Archipelago")
+            ]
+            base_title = "Archipelago Tekken 8 Client"
+
+        self.ui = T8Manager(self)
+        self.ui_task = asyncio.create_task(self.ui.async_run(), name="UI")  # pyright: ignore[reportOptionalMemberAccess]
 
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:
@@ -233,7 +222,6 @@ class T8Context(CommonContext):
                 }
             ]
         }])
-
 
     def win_scanner(self, cid: int):
         sent_locs = self.checked_locations
