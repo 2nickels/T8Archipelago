@@ -151,17 +151,17 @@ class T8Context(CommonContext):
                 # ultra-safe fallback
                 print(text)  # noqa: T201
 
-    def run_gui(self):
-        from kvui import GameManager
-
-        class T8Manager(GameManager):
-            logging_pairs = [  # noqa: RUF012
-                ("Client", "Archipelago")
-            ]
-            base_title = "Archipelago Tekken 8 Client"
-
-        self.ui = T8Manager(self)
-        self.ui_task = asyncio.create_task(self.ui.async_run(), name="UI")  # pyright: ignore[reportOptionalMemberAccess]
+#     def run_gui(self):
+#         from kvui import GameManager
+#
+#         class T8Manager(GameManager):
+#             logging_pairs = [  # noqa: RUF012
+#                 ("Client", "Archipelago")
+#             ]
+#             base_title = "Archipelago Tekken 8 Client"
+#
+#         self.ui = T8Manager(self)
+#         self.ui_task = asyncio.create_task(self.ui.async_run(), name="UI")  # pyright: ignore[reportOptionalMemberAccess]
 
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:
