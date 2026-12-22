@@ -7,7 +7,6 @@ from BaseClasses import Item, ItemClassification
 if TYPE_CHECKING:
     from . import Tekken8World
 
-
 ITEM_NAME_TO_ID = {
     "Paul": 1,
     "Law": 2,
