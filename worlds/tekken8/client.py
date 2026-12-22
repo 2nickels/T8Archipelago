@@ -3,12 +3,13 @@ from __future__ import annotations
 import asyncio
 import logging
 from argparse import Namespace  # noqa
+from dataclasses import dataclass
 from enum import Enum
+from json import loads
 from pathlib import Path  # noqa
 from typing import Any
 
 import requests
-from pydantic import BaseModel, Field, TypeAdapter
 
 from CommonClient import ClientCommandProcessor, CommonContext, NetworkItem, get_base_parser, gui_enabled, server_loop
 from Utils import async_start, init_logging  # noqa
@@ -63,12 +64,37 @@ cid_to_iid = {
     48: 43   # ROGER
 }
 
-class Replay(BaseModel):
-  p1: str = Field(alias="p1_polaris_id")
-  p2: str = Field(alias="p2_polaris_id")
-  winner: int
-  p1_chara_id: int
-  p2_chara_id: int
+@dataclass
+class Replay:
+    battle_at: int
+    battle_type: int
+    game_version: int
+    p1_area_id: int
+    p1_chara_id: int
+    p1_lang: str
+    p1_name: str
+    p1_polaris_id: str
+    p1_power: int
+    p1_rank: int
+    p1_rating_before: int
+    p1_rating_change: int
+    p1_region_id: int
+    p1_rounds: int
+    p1_user_id: int
+    p2_area_id: int
+    p2_chara_id: int
+    p2_lang: str
+    p2_name: str
+    p2_polaris_id: str
+    p2_power: int
+    p2_rank: int
+    p2_rating_before: int
+    p2_rating_change: int
+    p2_region_id: int
+    p2_rounds: int
+    p2_user_id: int
+    stage_id: int
+    winner: int
 
 class ConnectionStatus(Enum):
     NOT_CONNECTED = 0
@@ -234,25 +260,28 @@ class T8Context(CommonContext):
             if wpc >= 5:
                 async_start(self.check_locations([loc]))
                 sent_locs.add(loc)
+        else:
+            self.output("Notice: Character not obtained")
 
     def cmd_check_for_win(self):
         response = requests.get("https://wank.wavu.wiki/api/replays")
         response.raise_for_status()
         #p = Path("worlds/tekken8/test/matches.json")
-        replays = TypeAdapter(list[Replay]).validate_json(response.text)
+        replays = loads(response.text)
         t8id = self.stored_data.get(self.t8id) or ""
 
         if t8id == "":
             self.output("ERROR: No Tekken ID found.")
             return
-        for game in replays:
+        for games in replays:
+            game = Replay(**games)
             match game.winner:
                 case 1:
-                    if game.p1 == t8id:
+                    if game.p1_polaris_id == t8id:
                         self.win_scanner(game.p1_chara_id)
                         return
                 case 2:
-                    if game.p2 == t8id:
+                    if game.p2_polaris_id == t8id:
                         self.win_scanner(game.p2_chara_id)
                         return
 
